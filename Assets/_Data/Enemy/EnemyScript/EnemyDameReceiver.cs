@@ -1,0 +1,68 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+[RequireComponent(typeof(CapsuleCollider))]
+public class EnemyDameReceiver : DameReceiver
+{
+    [SerializeField] protected CapsuleCollider capsuleCollider;
+    [SerializeField] protected EnemyCtrl enemyCtrl;
+    public EnemyCtrl EnemyCtrl => enemyCtrl;
+    protected override void LoadComponents()
+    {
+       base.LoadComponents();
+        this.LoadCapsuleCollider();
+        this.LoadEnemyCtrl();
+    }
+    protected virtual void LoadEnemyCtrl()
+    {
+        if (enemyCtrl != null) return;
+        this.enemyCtrl = transform.GetComponentInParent<EnemyCtrl>();
+        Debug.Log("LoadEnemyCtrl" + transform.name, gameObject);
+    }
+    protected virtual void LoadCapsuleCollider()
+    {
+        if (capsuleCollider != null) return;
+        this.capsuleCollider = GetComponent<CapsuleCollider>();
+        this.capsuleCollider.radius = 0.3f;
+        this.capsuleCollider.height = 1.5f;
+        // Cách 1: Thay đổi trục y thông qua biến tạm Vector3 (Khuyên dùng)
+        Vector3 currentCenter = this.capsuleCollider.center;
+        currentCenter.y = 1f;
+        this.capsuleCollider.center = currentCenter;
+
+        // Hoặc Cách 2: Gán trực tiếp một Vector3 mới (giữ nguyên x, z cũ hoặc đưa về 0)
+        // this.capsuleCollider.center = new Vector3(this.capsuleCollider.center.x, 1f,
+        // this.capsuleCollider.center.z);
+      //  Debug.Log("LoadSphereCollider" + transform.name, gameObject);
+    }
+    protected override void onDead()
+    {
+        base.onDead();
+        this.enemyCtrl.Animator.SetBool("isDead", this.isDead);
+        this.capsuleCollider.enabled = false;
+        this.RewardOnDead();
+        Invoke(nameof(this.Disappear), 4f);
+    }
+    protected override void onHurt()
+    {
+        base.onHurt();
+        this.enemyCtrl.Animator.SetTrigger("isHurt");
+    }
+    protected virtual void Disappear()
+    {
+        this.enemyCtrl.Despawn.DoDespawn();
+    }
+    protected override void OnReborn()
+    {
+        base.OnReborn(); 
+        this.capsuleCollider.enabled=true;
+    }
+    protected virtual void RewardOnDead()
+    {
+        //ItemInventory item = new();
+        //item.itemProfile = InventoryManager.Instance.GetProfileByCode(ItemCode.Gold);
+        //item.itemCount = 1;
+        //InventoryManager.Instance.Monies().AddItem(item);
+        ItemsDropManager.Instance.Drop(ItemCode.Gold, 3, transform.position);
+    }
+}
