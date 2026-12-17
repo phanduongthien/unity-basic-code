@@ -34,7 +34,7 @@ public class BtnItemInventory : ButtonAbstract
         this.itemInventory = itemInventory;
     }
 
-    protected override void Onclick()
+    protected override void OnClick()
     {
             
     }

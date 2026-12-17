@@ -39,6 +39,11 @@ public abstract class Despawn<T> : DespawnBase where T:PoolObj
         this.DoDespawn();   
         this.currentTime = this.timeLife;
     }
+    public virtual void SetTimeLife(float timeLife)
+    {
+        this.timeLife = timeLife;
+        this.currentTime = timeLife;
+    }
     public override void DoDespawn()
     {
         this.spawner.Despawn(this.parent);

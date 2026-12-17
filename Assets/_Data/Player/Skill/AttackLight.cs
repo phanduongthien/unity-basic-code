@@ -5,7 +5,8 @@ using UnityEngine.Windows;
 
 public class AttackLight : AttackAbstract
 {
-    protected string effectName = "Fire1";
+    protected string effectName = "ProjectTie2";
+    protected SoundName shootSfxName = SoundName.LaserLightShoot;
     protected override void Attacking()
     {
        
@@ -24,10 +25,16 @@ public class AttackLight : AttackAbstract
         EffectFlyAbstract effectFly=(EffectFlyAbstract) effectCtrl;
         effectFly.FlyToTarget.SetTarget(this.playerCtrl.CrossHairPointer.transform);
         effectCtrl.gameObject.SetActive(true);
+        this.SpawnSound(effectFly.transform.position);
     }
     protected virtual EffectCtrl GetEffect()
     {
         return this.effectPrefabs.getByName(this.effectName);
     }
-
+    protected virtual void SpawnSound(Vector3 position)
+    {
+        SFXCtrl newSfx = SoundManager.Instance.CreateSfx(this.shootSfxName);
+        newSfx.transform.position = position;
+        newSfx.gameObject.SetActive(true);
+    }
 }

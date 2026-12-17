@@ -10,7 +10,7 @@ public class ButtonCloseInventory : ButtonAbstract
     {
         InventoryUI.Instance.Hide();
     }
-    protected override void Onclick()
+    protected override void OnClick()
     {
         this.CloseInventoryUI();
     }

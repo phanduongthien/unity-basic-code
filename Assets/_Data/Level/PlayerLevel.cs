@@ -1,0 +1,24 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerLevel : LevelByItem
+{
+    [SerializeField] protected ItemInventory playerExp;
+    protected override int GetCurrentExp()
+    {
+        if (this.GetPlayerExp() == null) return 0;
+        return this.GetPlayerExp().itemCount;
+    }
+    protected override bool DeductExp(int exp)
+    {
+        return this.GetPlayerExp().Deduct(exp);
+    }
+    protected virtual ItemInventory GetPlayerExp()
+    {
+        if (this.playerExp == null || this.playerExp.itemId == 0)
+        this.playerExp = InventoryManager.Instance.Monies().FindItem(ItemCode.PlayerExp);
+        return this.playerExp;
+                
+    }
+}

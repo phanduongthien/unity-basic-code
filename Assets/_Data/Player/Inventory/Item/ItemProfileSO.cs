@@ -6,6 +6,7 @@ using UnityEngine;
 public class ItemProfileSO : ScriptableObject
 {
     public ItemCode itemCode;
+    public InvCodeName invCodeName;
     public string itemName;
     public bool isStackable = false;
 }

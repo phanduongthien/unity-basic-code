@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public abstract class DameSender : SaiMonoBehaviour
 {
-    [SerializeField] protected int damage = 1;
+    [SerializeField] protected int damage = 4;
     [SerializeField] protected Rigidbody rigidbody;
     protected override void LoadComponents()
     {

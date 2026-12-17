@@ -35,7 +35,7 @@ public class InventoryTester : SaiMonoBehaviour
     [ProButton]
     protected virtual void AddTestGold(int count)
     {
-        InventoryCtrl inventoryCtrl = InventoryManager.Instance.GetByName(InvCodeName.Monies);
+        InventoryCtrl inventoryCtrl = InventoryManager.Instance.GetByName(InvCodeName.Currency);
         ItemInventory gold = new();
         gold.itemId = UnityEngine.Random.Range(0, 999999999);
         gold.itemProfile = InventoryManager.Instance.GetProfileByCode(ItemCode.Gold);
@@ -46,7 +46,7 @@ public class InventoryTester : SaiMonoBehaviour
     [ProButton]
     protected virtual void RemoveTestGold(int count)
     {
-        InventoryCtrl inventoryCtrl = InventoryManager.Instance.GetByName(InvCodeName.Monies);
+        InventoryCtrl inventoryCtrl = InventoryManager.Instance.GetByName(InvCodeName.Currency);
         ItemInventory gold = new();
         gold.itemId = UnityEngine.Random.Range(0, 999999999);
         gold.itemProfile = InventoryManager.Instance.GetProfileByCode(ItemCode.Gold);

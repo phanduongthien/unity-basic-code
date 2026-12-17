@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class InventoryToggle : ButtonAbstract
 {
-    protected override void Onclick()
+    protected override void OnClick()
     {
         InventoryUI.Instance.Toggle();
     }

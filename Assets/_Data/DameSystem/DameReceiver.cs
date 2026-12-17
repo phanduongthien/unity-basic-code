@@ -5,9 +5,12 @@ using UnityEngine;
 
 public abstract class DameReceiver : SaiMonoBehaviour
 {
-    protected int maxHP = 10;
-    protected int currentHP = 10;
+    protected int maxHP = 20;
+    public int MaxMP =>maxHP;
+ protected int currentHP = 10;
+    public int CurrentHP=>currentHP;
     protected bool isDead = false;
+    public bool IdDead=>isDead;
     [SerializeField] protected bool isImmortal = false;
     protected virtual void OnEnable()
     {

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 
-public class PlayerCtrl : SaiMonoBehaviour
+public class PlayerCtrl : SaiSingleton<PlayerCtrl>
 {
     [SerializeField]protected vThirdPersonCamera vThirdPersonCamera;
     [SerializeField]protected vThirdPersonAnimator vThirdPersonAnimator;
@@ -19,6 +19,8 @@ public class PlayerCtrl : SaiMonoBehaviour
     public Rig HandAimRig => handAimRig;
     [SerializeField] CrossHairPointer crossHairPointer;
     public CrossHairPointer CrossHairPointer => crossHairPointer;
+    [SerializeField] LevelAbstract level;
+    public LevelAbstract Level => level;
     protected override void LoadComponents()
     {
         base.LoadComponents();
@@ -28,11 +30,20 @@ public class PlayerCtrl : SaiMonoBehaviour
         this.LoadAimRigs();
         this.LoadWeapons();          // thêm dòng này
         this.LoadCrossHairPointer();
+        this.LoadLevel();
     }
+    protected virtual void LoadLevel()
+    {
+        if (this.level != null) return;
+        this.level = GetComponentInChildren<LevelAbstract>();
+    }
+
     protected virtual void LoadCrossHairPointer()
     {
         if (this.crossHairPointer != null) return;
         this.crossHairPointer = GetComponentInChildren<CrossHairPointer>();
+        // CrossHairPointer nam ngoai Player thi tim trong ca scene
+        if (this.crossHairPointer == null) this.crossHairPointer = FindAnyObjectByType<CrossHairPointer>();
     }
 
     protected virtual void LoadWeapons()

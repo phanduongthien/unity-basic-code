@@ -23,7 +23,7 @@ public abstract class ButtonAbstract : SaiMonoBehaviour
     }
     protected virtual void AddOnClickEvent()
     {
-        this.button.onClick.AddListener(this.Onclick);
+        this.button.onClick.AddListener(this.OnClick);
     }
-    protected abstract void Onclick();
+    protected abstract void OnClick();
 }

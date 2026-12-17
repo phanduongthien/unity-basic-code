@@ -2,22 +2,29 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Khoa chuot khi dang choi, hien chuot khi dang mo Tui do hoac Setting
 public class HideMouse : MonoBehaviour
 {
-    // Start is called before the first frame update
+    protected bool isMouseShowing = true;
+
     void Start()
     {
-     Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        this.SetMouse(false);
     }
 
-    // Update is called once per frame
-    void Update()
+    // LateUpdate chay sau Update/LateUpdate cua InventoryUI, UISetting
+    // nen luc nay trang thai mo/dong UI cua frame da xong
+    void LateUpdate()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Cursor.visible=true;
-            Cursor.lockState = CursorLockMode.None;
-        }
+        bool anyUIOpen = InventoryUI.Instance.IsShow || UISetting.Instance.IsShow;
+        if (anyUIOpen == this.isMouseShowing) return; // khong doi thi khong set lai
+        this.SetMouse(anyUIOpen);
+    }
+
+    protected virtual void SetMouse(bool show)
+    {
+        this.isMouseShowing = show;
+        Cursor.visible = show;
+        Cursor.lockState = show ? CursorLockMode.None : CursorLockMode.Locked;
     }
 }

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Gold
   m_EditorClassIdentifier: 
   itemCode: 4
+  invCodeName: 2
   itemName: Gold
   isStackable: 1

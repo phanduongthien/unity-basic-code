@@ -77,7 +77,15 @@ public class EnemyMoving : SaiMonoBehaviour
 
         this.FindNextPoint();
 
-        if (this.target == null || this.isFinish)
+        if (this.isFinish)
+        {
+            // Quai da di het duong -> cat vao pool, de EnemySpawning spawn con moi
+            agent.isStopped = true;
+            this.enemyCtrl.Despawn.DoDespawn();
+            return;
+        }
+
+        if (this.target == null)
         {
             agent.isStopped = true;
             return;

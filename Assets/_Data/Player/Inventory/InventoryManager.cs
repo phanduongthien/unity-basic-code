@@ -15,7 +15,7 @@ public class InventoryManager : SaiSingleton<InventoryManager>
     }
     protected virtual void LoadItemProfiles()
     {
-        if (this.itemProfiles.Count > 0) return;
+        // Luôn load lại để có thêm .asset mới (vd: WandEnergy) mà không phải bấm Reset
         // Resources.LoadAll chi tim trong cac thu muc ten "Resources"
         ItemProfileSO[] itemProfiles = Resources.LoadAll<ItemProfileSO>("");
         this.itemProfiles = new List<ItemProfileSO>(itemProfiles);
@@ -51,7 +51,7 @@ public class InventoryManager : SaiSingleton<InventoryManager>
     }
     public virtual InventoryCtrl Monies()
     {
-        return GetByName(InvCodeName.Monies);
+        return GetByName(InvCodeName.Currency);
     }
     public virtual InventoryCtrl Items()
     {

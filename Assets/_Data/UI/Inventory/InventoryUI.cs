@@ -19,8 +19,7 @@ public class InventoryUI : SaiSingleton<InventoryUI>
     protected override void Start()
     {
         base.Start();
-        this.Hide();
-        this.Show();
+        this.Hide(); // vao game thi tui do dong, bam Tab moi mo
         this.HideDefaultItemInventory();
     }
     protected virtual void LateUpdate()

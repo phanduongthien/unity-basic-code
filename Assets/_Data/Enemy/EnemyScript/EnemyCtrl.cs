@@ -65,7 +65,7 @@ public abstract class EnemyCtrl : PoolObj
             Debug.LogError(transform.name + " không tìm thấy TowerTagettable", gameObject);
             return;
         }
-        this.towerTagettable.transform.localPosition = new Vector3(0, 0.7f, 0);
+        this.towerTagettable.transform.localPosition = new Vector3(0, 1.1f, 0);
         Debug.Log(transform.name + " LoadTowerTagettable", gameObject);
     }
     protected virtual void LoadAnimator()

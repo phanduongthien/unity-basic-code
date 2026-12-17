@@ -14,12 +14,16 @@ public class TowerCtrl : SaiMonoBehaviour
     [SerializeField] protected Bullet bullet;
     [SerializeField] protected string bulletName="Bullet";
     public Bullet Bullet => bullet;
+    [SerializeField] protected TowerShooting towerShooting;
+    public TowerShooting TowerShooting => towerShooting;
 
     [SerializeField] protected BulletPrefab bulletPrefab;
     public BulletPrefab BulletPrefab => bulletPrefab;
 
     [SerializeField] protected List<FirePoint> firePoints = new();
     public List<FirePoint> FirePoints => firePoints;
+    [SerializeField] LevelAbstract level;
+    public LevelAbstract Level => level;
     protected override void LoadComponents()
     {
         base.LoadComponents();
@@ -29,11 +33,23 @@ public class TowerCtrl : SaiMonoBehaviour
         this.LoadFirePoints();
         this.LoadBulletPrefab(); // Tìm BulletPrefab trước
         this.LoadBullet();       // Sau đó mới tìm Bullet
+        this.LoadTowerShooting();
+        this.LoadLevel();
+    }
+    protected virtual void LoadLevel()
+    {
+        if (this.level != null) return;
+        this.level = GetComponentInChildren<LevelAbstract>();
     }
     protected override void Awake()
     {
         base.Awake();
         this.hidePrefabs();
+    }
+    protected virtual void LoadTowerShooting()
+    {
+        if (towerShooting != null) return;
+        this.towerShooting = GetComponentInChildren<TowerShooting>();
     }
     protected virtual void LoadModel()
     {

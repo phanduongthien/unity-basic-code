@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Wand
   m_EditorClassIdentifier: 
   itemCode: 2
+  invCodeName: 1
   itemName: Wand
   isStackable: 0
