@@ -2,6 +2,8 @@ using UnityEngine;
 public abstract class SaiSingleton<T> : SaiMonoBehaviour where T : SaiMonoBehaviour
 {
     private static T _instance;
+    // Kiem tra co instance chua ma khong bao loi (dung cho object khong bat buoc co trong scene)
+    public static bool HasInstance => _instance != null;
     public static T Instance
     {
         get
@@ -30,4 +32,4 @@ public abstract class SaiSingleton<T> : SaiMonoBehaviour where T : SaiMonoBehavi
 
         Destroy(this.gameObject);
     }
-}
+}

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Khoa chuot khi dang choi, hien chuot khi dang mo Tui do hoac Setting
+// Khoa chuot khi dang choi, hien chuot khi dang mo Tui do, Setting hoac thua game
 public class HideMouse : MonoBehaviour
 {
     protected bool isMouseShowing = true;
@@ -16,7 +16,8 @@ public class HideMouse : MonoBehaviour
     // nen luc nay trang thai mo/dong UI cua frame da xong
     void LateUpdate()
     {
-        bool anyUIOpen = InventoryUI.Instance.IsShow || UISetting.Instance.IsShow;
+        bool isGameOver = GameManager.HasInstance && GameManager.Instance.IsGameOver;
+        bool anyUIOpen = InventoryUI.Instance.IsShow || UISetting.Instance.IsShow || isGameOver;
         if (anyUIOpen == this.isMouseShowing) return; // khong doi thi khong set lai
         this.SetMouse(anyUIOpen);
     }

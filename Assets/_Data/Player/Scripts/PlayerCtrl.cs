@@ -21,6 +21,10 @@ public class PlayerCtrl : SaiSingleton<PlayerCtrl>
     public CrossHairPointer CrossHairPointer => crossHairPointer;
     [SerializeField] LevelAbstract level;
     public LevelAbstract Level => level;
+    [SerializeField] protected PlayerDameReceiver dameReceiver;
+    public PlayerDameReceiver DameReceiver => dameReceiver;
+    public bool IsDead => this.dameReceiver != null && this.dameReceiver.IdDead;
+    protected Renderer[] hiddenRenderers = new Renderer[0];
     protected override void LoadComponents()
     {
         base.LoadComponents();
@@ -28,9 +32,62 @@ public class PlayerCtrl : SaiSingleton<PlayerCtrl>
         this.LoadvThirdPersonAnimator();
         this.loadvThirdPersonController();
         this.LoadAimRigs();
-        this.LoadWeapons();          // thêm dòng này
+        this.LoadWeapons();          // them dong nay
         this.LoadCrossHairPointer();
         this.LoadLevel();
+        this.LoadDameReceiver();
+    }
+    protected virtual void LoadDameReceiver()
+    {
+        if (this.dameReceiver != null) return;
+        this.dameReceiver = GetComponent<PlayerDameReceiver>();
+        if (this.dameReceiver != null) return;
+        // Chua gan thi tu them, mau mac dinh 100
+        this.dameReceiver = gameObject.AddComponent<PlayerDameReceiver>();
+        this.dameReceiver.SetMaxHP(100);
+        Debug.Log(transform.name + ": tu them PlayerDameReceiver", gameObject);
+    }
+
+    // Chet: khoa dieu khien, an nhan vat. Song lai: mo lai nhu cu.
+    public virtual void SetAlive(bool alive)
+    {
+        vThirdPersonInput input = GetComponent<vThirdPersonInput>();
+        if (input != null) input.enabled = alive;
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            if (!alive) rb.velocity = Vector3.zero;
+            rb.isKinematic = !alive; // khong roi xuyen dat khi dang an
+        }
+
+        Collider col = GetComponent<Collider>();
+        if (col != null) col.enabled = alive; // quai va dan khong trung xac
+
+        if (!alive)
+        {
+            // Chi an nhung renderer dang hien, luc song lai chi bat lai dung may cai do
+            System.Collections.Generic.List<Renderer> list = new System.Collections.Generic.List<Renderer>();
+            foreach (Renderer r in GetComponentsInChildren<Renderer>())
+            {
+                if (!r.enabled) continue;
+                r.enabled = false;
+                list.Add(r);
+            }
+            this.hiddenRenderers = list.ToArray();
+        }
+        else
+        {
+            foreach (Renderer r in this.hiddenRenderers) if (r != null) r.enabled = true;
+            this.hiddenRenderers = new Renderer[0];
+        }
+    }
+
+    public virtual void Teleport(Vector3 position, Quaternion rotation)
+    {
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null) { rb.position = position; rb.rotation = rotation; rb.velocity = Vector3.zero; }
+        transform.SetPositionAndRotation(position, rotation);
     }
     protected virtual void LoadLevel()
     {

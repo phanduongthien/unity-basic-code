@@ -13,7 +13,9 @@ public class Path : SaiMonoBehaviour
     }
     public virtual void LoadPoints()
     {
-        if (this.points.Count > 0) return;
+        // Luon nap lai tu dau: them/xoa/doi thu tu point trong Hierarchy thi tu cap nhat,
+        // khong bi ket danh sach cu da luu trong scene
+        this.points.Clear();
         foreach (Transform child in transform)
         {
             Point point = child.GetComponent<Point>();
@@ -21,7 +23,7 @@ public class Path : SaiMonoBehaviour
             point.LoadNextPoint();
             this.points.Add(point);
         }
-        Debug.Log(transform.name + " LoadPoints", gameObject);
+        Debug.Log(transform.name + " LoadPoints: " + this.points.Count + " point", gameObject);
     }
     public virtual Point GetPoint(int index)
     {

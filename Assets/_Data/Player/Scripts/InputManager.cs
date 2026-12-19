@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -60,6 +60,8 @@ public class InputManager : SaiSingleton<InputManager>
     }
     public bool IsAiming()
     {
+        // Player dang cho hoi sinh thi khong ngam, khong ban
+        if (PlayerCtrl.HasInstance && PlayerCtrl.Instance.IsDead) return false;
         return Input.GetMouseButton(1);
     }
 }
